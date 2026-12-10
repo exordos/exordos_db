@@ -11,7 +11,7 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 
-from pathlib import Path
+import pathlib
 from unittest import mock
 import uuid
 
@@ -25,7 +25,7 @@ from exordos_db.common import audit
 from exordos_db.user_api.dm import backups
 from exordos_db.user_api.dm import models
 
-ROOT = Path(__file__).parents[3]
+ROOT = pathlib.Path(__file__).parents[3]
 
 
 def instance() -> models.PGInstance:
@@ -129,15 +129,15 @@ def test_restore_source_credentials_are_absent_from_snapshot() -> None:
 
 @pytest.mark.parametrize("actor", [None, uuid.uuid4()])
 def test_audit_event_keeps_user_actor_and_resource_project(actor) -> None:
-    from types import SimpleNamespace
+    import types
 
     from gcl_sdk.audit.dm import models as sdk_audit_models
     from restalchemy.common import contexts
 
     parent = instance()
-    context = SimpleNamespace(
-        iam_context=SimpleNamespace(
-            token_info=SimpleNamespace(user_uuid=actor),
+    context = types.SimpleNamespace(
+        iam_context=types.SimpleNamespace(
+            token_info=types.SimpleNamespace(user_uuid=actor),
             introspection_info=dict,
         )
     )
@@ -194,7 +194,7 @@ def test_api_starts_sender_only_when_enabled(enabled: bool) -> None:
         hub.return_value.start.assert_called_once()
 
 
-def test_optional_manifest_config_and_token_scope(tmp_path: Path) -> None:
+def test_optional_manifest_config_and_token_scope(tmp_path: pathlib.Path) -> None:
     text = (ROOT / "exordos/manifests/dbaas_audit.yaml.j2").read_text()
     # Both template expressions are quoted strings before their values are rendered.
     manifest = yaml.safe_load(text.replace("{{ version }}", "test"))

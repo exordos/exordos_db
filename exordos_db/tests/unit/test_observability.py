@@ -16,7 +16,7 @@
 
 import configparser
 import json
-from pathlib import Path
+import pathlib
 import re
 import uuid as sys_uuid
 
@@ -27,7 +27,7 @@ from exordos_db.agent.universal.drivers import pg
 from exordos_db.common import constants
 from exordos_db.paas.dm import models as paas_models
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = pathlib.Path(__file__).resolve().parents[3]
 INSTANCE_UUID = sys_uuid.UUID("11111111-1111-1111-1111-111111111111")
 PROJECT_ID = sys_uuid.UUID("22222222-2222-2222-2222-222222222222")
 LABELS = {

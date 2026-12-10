@@ -2,14 +2,14 @@
 
 import configparser
 import os
-from pathlib import Path
+import pathlib
 import subprocess
 
 import pytest
 
 from exordos_db.infra.dm import models
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = pathlib.Path(__file__).resolve().parents[3]
 DATA = "/var/lib/postgresql/patroni/data"
 RAFT = "/var/lib/postgresql/patroni/raft"
 

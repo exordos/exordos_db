@@ -18,7 +18,7 @@ import base64
 import hashlib
 import hmac
 import re
-from secrets import token_bytes
+import secrets
 
 from exordos_db.common.pg_auth import saslprep
 
@@ -71,7 +71,7 @@ def scram_sha_256(password, salt_bytes=None, iterations=4096):
     Ported from https://doxygen.postgresql.org/scram-common_8c.html
     """
     if salt_bytes is None:
-        salt_bytes = token_bytes(16)
+        salt_bytes = secrets.token_bytes(16)
     password = saslprep.saslprep(password).encode("utf-8")
     salted_password = hashlib.pbkdf2_hmac("sha256", password, salt_bytes, iterations)
     stored_key = hmac.new(salted_password, b"Client Key", "sha256").digest()

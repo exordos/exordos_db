@@ -446,7 +446,8 @@ def needed_wal(start: str, stop: str, switches: list[tuple[int, int]]) -> list[s
     # Each switch begins the next timeline, the last one that of `stop`
     children = [parent for parent, _ in switches[1:]] + [stop_timeline]
     begins = {
-        lsn // WAL_SEGMENT_SIZE: child for (_, lsn), child in zip(switches, children)
+        lsn // WAL_SEGMENT_SIZE: child
+        for (_, lsn), child in zip(switches, children, strict=False)
     }
 
     needed = []

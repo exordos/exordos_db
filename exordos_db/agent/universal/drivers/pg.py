@@ -15,7 +15,7 @@
 #    under the License.
 from __future__ import annotations
 
-from functools import wraps
+import functools
 import json
 import logging
 import os
@@ -29,7 +29,7 @@ from gcl_sdk.infra import constants as pc
 import psycopg
 from psycopg import sql
 import requests
-from requests.auth import HTTPBasicAuth
+from requests import auth
 from restalchemy.common import singletons
 from restalchemy.dm import properties
 from restalchemy.dm import types as ra_types
@@ -149,7 +149,7 @@ class PatroniClient:
             config = yaml.safe_load(file)
         self._config = config
         creds = config["restapi"]["authentication"]
-        self._client.auth = HTTPBasicAuth(creds["username"], creds["password"])
+        self._client.auth = auth.HTTPBasicAuth(creds["username"], creds["password"])
         self._config_mtime_ns = mtime_ns
 
     def get_full_state(self):
@@ -213,7 +213,7 @@ class ClientsSingleton(singletons.InheritSingleton):
 
 
 def on_primary_only(method):
-    @wraps(method)
+    @functools.wraps(method)
     def _impl(self, *method_args, **method_kwargs):
         if self.c.pclient.is_primary(get_ttl_hash(seconds=20)):
             return method(self, *method_args, **method_kwargs)

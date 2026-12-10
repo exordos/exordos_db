@@ -211,7 +211,9 @@ class TestConfig:
         assert "process-max=2\n" not in pgbackrest.render_config(spec)
 
     def test_render_rejects_line_breaks(self):
-        with pytest.raises(ValueError):
+        with pytest.raises(
+            ValueError, match="Line break in pgBackRest option repo1-s3-key"
+        ):
             pgbackrest.render_config(_spec(**{"repo1-s3-key": "a\nb"}))
 
     def test_archive_command(self):

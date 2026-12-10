@@ -21,7 +21,7 @@ These tests use real Raft listeners and journals, without a deployed cluster.
 
 import getpass
 import importlib.util
-from pathlib import Path
+import pathlib
 import shutil
 import socket
 import subprocess
@@ -91,10 +91,13 @@ def test_legacy_singleton_keeps_dcs_state_when_authentication_is_enabled(tmp_pat
 
 
 def check_singleton_migration(connection, config):
-    from psycopg.rows import dict_row
-    from psycopg.types.json import Jsonb
+    from psycopg import rows
+    from psycopg.types import json
 
-    path = Path(__file__).parents[3] / "migrations/0003-add-patroni-password-d7e854.py"
+    path = (
+        pathlib.Path(__file__).parents[3]
+        / "migrations/0003-add-patroni-password-d7e854.py"
+    )
     spec = importlib.util.spec_from_file_location("patroni_migration", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -119,7 +122,7 @@ def check_singleton_migration(connection, config):
         )
     connection.execute(
         "INSERT INTO ua_actual_resources VALUES (%s, %s, %s, %s)",
-        (singleton, "node_set", uuid.uuid4(), Jsonb({"nodes": {"node": {}}})),
+        (singleton, "node_set", uuid.uuid4(), json.Jsonb({"nodes": {"node": {}}})),
     )
     resource_id = uuid.uuid4()
     connection.execute(
@@ -128,7 +131,7 @@ def check_singleton_migration(connection, config):
             config_uuid,
             "config",
             resource_id,
-            Jsonb(
+            json.Jsonb(
                 {
                     "path": "/var/lib/postgresql/patroni/patroni.yml",
                     "body": {"kind": "text", "content": yaml.safe_dump(config)},
@@ -140,7 +143,7 @@ def check_singleton_migration(connection, config):
         "INSERT INTO ua_target_resources VALUES (%s, %s, %s, %s)",
         (config_uuid, "config", resource_id, singleton),
     )
-    with connection.cursor(row_factory=dict_row) as session:
+    with connection.cursor(row_factory=rows.dict_row) as session:
         module.MigrationStep().upgrade(session)
         first = session.execute(
             "SELECT patroni_password, updated_at FROM "
@@ -174,7 +177,7 @@ def test_singleton_patroni_restart_keeps_postgres_and_raft_state(tmp_path, monke
     psycopg = pytest.importorskip("psycopg")
     postgres = shutil.which("postgres")
     if postgres is None:
-        versions = sorted(Path("/usr/lib/postgresql").glob("*/bin/postgres"))
+        versions = sorted(pathlib.Path("/usr/lib/postgresql").glob("*/bin/postgres"))
         postgres = str(versions[-1]) if versions else None
     if postgres is None:
         pytest.skip("PostgreSQL server binaries are required")
@@ -207,7 +210,7 @@ def test_singleton_patroni_restart_keeps_postgres_and_raft_state(tmp_path, monke
             "listen": f"127.0.0.1:{pg_port}",
             "connect_address": f"127.0.0.1:{pg_port}",
             "data_dir": str(tmp_path / "data"),
-            "bin_dir": str(Path(postgres).parent),
+            "bin_dir": str(pathlib.Path(postgres).parent),
             "pgpass": str(tmp_path / "pgpass"),
             "authentication": {
                 "superuser": {"username": getpass.getuser()},

@@ -15,7 +15,7 @@
 #    under the License.
 
 import importlib.util
-from pathlib import Path
+import pathlib
 import subprocess
 import types
 import uuid
@@ -92,10 +92,10 @@ def test_authentication_cutover_restarts_once_and_retries_failure(tmp_path):
         "/run/exordos-db-raft-auth.sha256", str(marker)
     )
     assert password not in command
-    Path(env["FAIL"]).touch()
+    pathlib.Path(env["FAIL"]).touch()
     assert subprocess.run(command, shell=True, env=env, check=False).returncode != 0
     assert not marker.exists()
-    Path(env["FAIL"]).unlink()
+    pathlib.Path(env["FAIL"]).unlink()
     subprocess.run(command, shell=True, env=env, check=True)
     subprocess.run(command, shell=True, env=env, check=True)
     assert log.read_text().splitlines() == [
@@ -107,7 +107,10 @@ def test_authentication_cutover_restarts_once_and_retries_failure(tmp_path):
 
 
 def migration_module():
-    path = Path(__file__).parents[3] / "migrations/0003-add-patroni-password-d7e854.py"
+    path = (
+        pathlib.Path(__file__).parents[3]
+        / "migrations/0003-add-patroni-password-d7e854.py"
+    )
     spec = importlib.util.spec_from_file_location("raft_migration", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

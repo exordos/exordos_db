@@ -11,7 +11,7 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 
-from typing import Any
+import typing
 
 from gcl_sdk.audit.dm import models as audit_models
 
@@ -27,7 +27,7 @@ _SECRET_FIELDS = frozenset(
 )
 
 
-def _without_secrets(value: Any) -> Any:
+def _without_secrets(value: typing.Any) -> typing.Any:
     if isinstance(value, dict):
         return {
             key: _without_secrets(item)
@@ -44,7 +44,7 @@ class AuditLogSQLStorableMixin(audit_models.AuditLogSQLStorableMixin):
 
     __audit_service_name__ = "dbaas"
 
-    def dump_to_audit_snapshot(self) -> dict[str, Any]:
+    def dump_to_audit_snapshot(self) -> dict[str, typing.Any]:
         return _without_secrets(
             {
                 name: prop.get_property_type().to_simple_type(getattr(self, name))
