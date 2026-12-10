@@ -14,7 +14,7 @@
 #    License for the specific language governing permissions and limitations
 #    under the License.
 
-from secrets import token_hex
+import secrets
 
 from restalchemy.storage.sql import migrations
 import yaml
@@ -87,7 +87,7 @@ class MigrationStep(migrations.AbstarctMigrationStep):
                 "UPDATE postgres_instances SET patroni_password = %s, "
                 "updated_at = CURRENT_TIMESTAMP WHERE uuid = %s "
                 "AND patroni_password IS NULL;",
-                (token_hex(32), instance["uuid"]),
+                (secrets.token_hex(32), instance["uuid"]),
             )
 
     def downgrade(self, session):

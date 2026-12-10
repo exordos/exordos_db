@@ -24,7 +24,7 @@ def test_reference_round_trip(image):
     "ref", ["", "urn:exordos:postgres::image", "urn:exordos:s3:id:image"]
 )
 def test_invalid_reference(ref):
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Invalid PostgreSQL version reference"):
         version_ref.parse_disk_image(ref)
 
 

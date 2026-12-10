@@ -5,7 +5,7 @@
 
 import importlib.util
 import os
-from pathlib import Path
+import pathlib
 from unittest import mock
 import uuid
 
@@ -16,8 +16,8 @@ import pytest
 from restalchemy.storage.sql import engines
 
 from exordos_db.common import version_ref
-from exordos_db.infra.services.builder import CoreInfraBuilder
-from exordos_db.tests.unit.test_version_ref import _instance
+from exordos_db.infra.services import builder
+from exordos_db.tests.unit import test_version_ref
 from exordos_db.user_api.dm import models
 
 
@@ -42,7 +42,10 @@ def database():
     try:
         with engine.session_manager() as session:
             for file in sorted(
-                Path(__file__).parents[3].joinpath("migrations").glob("[0-9]*.py")
+                pathlib.Path(__file__)
+                .parents[3]
+                .joinpath("migrations")
+                .glob("[0-9]*.py")
             ):
                 spec = importlib.util.spec_from_file_location(
                     "migration_" + file.stem, file
@@ -78,7 +81,10 @@ def test_version_ref_migration_backfill_and_downgrade(image):
             )
             migration = None
             for path in sorted(
-                Path(__file__).parents[3].joinpath("migrations").glob("[0-9]*.py")
+                pathlib.Path(__file__)
+                .parents[3]
+                .joinpath("migrations")
+                .glob("[0-9]*.py")
             ):
                 spec = importlib.util.spec_from_file_location(path.stem, path)
                 module = importlib.util.module_from_spec(spec)
@@ -132,7 +138,7 @@ def test_startup_repairs_downgraded_writes_without_changing_instances(database, 
     with database.session_manager() as session:
         # Real audit writes are part of the repair transaction.
         for name in ("0007-init-audit-events-4f3a2b.py", "0008-audit-actor-a83d71.py"):
-            path = Path(gcl_sdk.__file__).parent / "migrations" / name
+            path = pathlib.Path(gcl_sdk.__file__).parent / "migrations" / name
             spec = importlib.util.spec_from_file_location(name, path)
             module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(module)
@@ -142,7 +148,7 @@ def test_startup_repairs_downgraded_writes_without_changing_instances(database, 
         correct = models.PGVersion(name="correct", image=image)
         for version in (stale, missing, correct):
             version.insert(session=session)
-        instance = _instance(version=stale)
+        instance = test_version_ref._instance(version=stale)
         instance.insert(session=session)
         # Reproduce an old package writing after 0004 has already been applied.
         session.execute(
@@ -162,9 +168,9 @@ def test_startup_repairs_downgraded_writes_without_changing_instances(database, 
             "SELECT count(*) AS n FROM gcl_sdk_audit_events"
         ).fetchone()["n"]
 
-    service = object.__new__(CoreInfraBuilder)
+    service = object.__new__(builder.CoreInfraBuilder)
     # Only registration needs Core; run the real startup repair and ORM writes.
-    with mock.patch.object(CoreInfraBuilder, "register_ua_service"):
+    with mock.patch.object(builder.CoreInfraBuilder, "register_ua_service"):
         service._setup()
         with database.session_manager() as session:
             versions = models.PGVersion.objects.get_all(session=session)

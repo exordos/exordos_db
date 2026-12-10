@@ -63,7 +63,7 @@ def test_large_node_caps_per_operation_memory():
 
 @pytest.mark.parametrize("cpu,ram", [(0, 512), (1, 0), (-1, 4096)])
 def test_invalid_resources(cpu, ram):
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="requires positive CPU and RAM values"):
         pg_tuning.calculate_settings(cpu, ram)
 
 

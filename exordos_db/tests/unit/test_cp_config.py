@@ -17,12 +17,12 @@
 """Exercise the bootstrap config refresh without touching host services."""
 
 import os
-from pathlib import Path
+import pathlib
 import subprocess
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = pathlib.Path(__file__).resolve().parents[3]
 PASSWORD = "persisted-password-must-not-be-traced"
 
 
@@ -38,7 +38,7 @@ def test_config_refresh_keeps_credentials_private(tmp_path, old_mode, render_fai
     template.write_text("[db]\nconnection_url = placeholder\n[models]\nnew = model\n")
     victim = tmp_path / "victim"
     victim.write_text("untouched")
-    Path(str(config) + ".new").symlink_to(victim)
+    pathlib.Path(str(config) + ".new").symlink_to(victim)
     source = (ROOT / "exordos/images/cp_bootstrap.sh").read_text()
     block = source[source.index("(\n    set +x") :].split("\n)\n", 1)[0] + "\n)\n"
     script = (

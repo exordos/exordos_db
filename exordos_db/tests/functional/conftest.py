@@ -82,7 +82,7 @@ def wait_for(check: tp.Callable[[], tp.Any], what: str, timeout: int = POLL_TIME
         try:
             if result := check():
                 return result
-        except Exception as e:  # noqa: BLE001 - the stand is converging
+        except Exception as e:
             last_error = e
         time.sleep(POLL_INTERVAL)
     raise AssertionError(f"Timed out waiting for {what} (last error: {last_error})")
