@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.10"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -80,7 +80,7 @@ resolution-markers = [
     "python_full_version < '3.11'",
 ]
 dependencies = [
-    { name = "typing-extensions", marker = "python_full_version < '3.11'" },
+    { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/2d/87/5732fa68bf100a095cfcbd108f919220d995db99e1a7502b8119a869fd62/astroid-4.3.4.tar.gz", hash = "sha256:d515a105722b72098bbe82d430d65e635f742b6cbac3bdfaf8b7c188b87c5e39", size = 444627, upload-time = "2026-10-08T09:36:44.122Z" }
 wheels = [
@@ -589,7 +589,7 @@ name = "exceptiongroup"
 version = "1.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
+    { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/50/79/66800aadf48771f6b62f7eb014e352e5d06856655206165d775e675a02c9/exceptiongroup-1.3.1.tar.gz", hash = "sha256:8b412432c6055b0b7d14c310000ae93352ed6754f70fa8f7c34141f91c4e3219", size = 30371, upload-time = "2025-11-21T23:01:54.787Z" }
 wheels = [
@@ -670,7 +670,7 @@ requires-dist = [
     { name = "pytest-timer", marker = "extra == 'test'", specifier = ">=1.0.0,<2.0.0" },
     { name = "pytest-xdist", extras = ["psutil"], marker = "extra == 'test'", specifier = ">=3.8.0,<4.0.0" },
     { name = "pyyaml", specifier = ">=6.0.0,<7.0.0" },
-    { name = "restalchemy", specifier = ">=16.0.1,<17.0.0" },
+    { name = "restalchemy", specifier = ">=16.0.1,<18.0.0" },
     { name = "ruamel-yaml", marker = "extra == 'test'", specifier = "==0.19.1" },
     { name = "ruff", marker = "extra == 'ruff'" },
     { name = "shellcheck-py", marker = "extra == 'shellcheck'" },
@@ -710,9 +710,9 @@ resolution-markers = [
     "python_full_version < '3.11'",
 ]
 dependencies = [
-    { name = "mccabe", marker = "python_full_version < '3.11'" },
-    { name = "pycodestyle", marker = "python_full_version < '3.11'" },
-    { name = "pyflakes", version = "4.0.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "mccabe" },
+    { name = "pycodestyle" },
+    { name = "pyflakes", version = "4.0.3", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/c2/94/85870fc02dfe4ab0885c440e7e41f6a986b10e43eca6717e90f8ce1215cc/flake8-7.4.1.tar.gz", hash = "sha256:84ea5afcaf344487b0ea5baaebb8100f4cfaebc01f755998f75876664029f587", size = 47897, upload-time = "2026-09-23T12:21:59.283Z" }
 wheels = [
@@ -729,9 +729,9 @@ resolution-markers = [
     "python_full_version >= '3.11' and python_full_version < '3.13'",
 ]
 dependencies = [
-    { name = "mccabe", marker = "python_full_version >= '3.11'" },
-    { name = "pycodestyle", marker = "python_full_version >= '3.11'" },
-    { name = "pyflakes", version = "4.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "mccabe" },
+    { name = "pycodestyle" },
+    { name = "pyflakes", version = "4.1.0", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/9a/da/b0d00f8c4c676212284edd3cc3d371588ce0e36a349373c3a01e188b5639/flake8-7.5.0.tar.gz", hash = "sha256:0dab7566341aca0d80aa29b5812bdadf256caa6a63e6068e49ac2649918236a4", size = 47811, upload-time = "2026-10-28T20:17:22.128Z" }
 wheels = [
@@ -740,7 +740,7 @@ wheels = [
 
 [[package]]
 name = "gcl-iam"
-version = "1.4.1"
+version = "1.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bazooka" },
@@ -749,28 +749,28 @@ dependencies = [
     { name = "pyjwt" },
     { name = "restalchemy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/5e/e5/7bdab88f9d7e82e7ab4ca63b255b4ad53b1c60c60d2abf12b778fde07677/gcl_iam-1.4.1.tar.gz", hash = "sha256:747cdbbcd0321978d782bc8d2113d1be358f239020b62409f668fc3e1070c790", size = 163088, upload-time = "2026-10-28T09:41:03.669Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2c/3b/1e8fb8df7d2b76205cb0843dd0cf9a1f175cfcc46792d4faa566611cc1d6/gcl_iam-1.5.0.tar.gz", hash = "sha256:b4ce9a2dcd8ec72a0485f6dfab60a7b8da0ed68a066e50192bb8542c92e9c0d8", size = 163088, upload-time = "2026-12-08T11:50:04.66Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c5/e4/2c1104ef8af70f09ccf1fde62aaf28049e69f3129a78b3be71ab3357ee1a/gcl_iam-1.4.1-py3-none-any.whl", hash = "sha256:cc89403c5ba8aa5d929f756d6b217966b96b0c5c85191cbee1a6a158c664b916", size = 93469, upload-time = "2026-10-28T09:41:02.065Z" },
+    { url = "https://files.pythonhosted.org/packages/13/a6/7f26c52def2379e1ddc40abab80f2c0a56bfc32f212b4733d828cbcd552e/gcl_iam-1.5.0-py3-none-any.whl", hash = "sha256:7a249a86ee01db858059044646acf63c887c9dda0dbd18df94ecb6032f5381e8", size = 93466, upload-time = "2026-12-08T11:50:03.238Z" },
 ]
 
 [[package]]
 name = "gcl-looper"
-version = "1.3.0"
+version = "1.3.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "importlib-metadata" },
     { name = "oslo-config" },
     { name = "setuptools" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/32/79/8061fe15bdb1d10f5e60fc1d781fec31533c8fc7c2253b256fdfad9c49b0/gcl_looper-1.3.0.tar.gz", hash = "sha256:45fdd0837067c45d9e85c8bcf5482cc6f0535b39995ae35920e371c7e79bd660", size = 148756, upload-time = "2026-09-04T09:08:46.753Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5f/a6/256bf39b80cf2fab72fa3b1c7f6bf0176410fd6b86e9d1e9147d45e5afdd/gcl_looper-1.3.2.tar.gz", hash = "sha256:a0b4fcc57e3ee04baa99f201bdd0fe2d4df4b9426ec005e3a5ca50698aae03b7", size = 177664, upload-time = "2026-11-24T12:24:58.078Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/02/a2/8598d05e07cdbe6859c1e21dde080cce5b078df05c80aa9835fbc53de6fc/gcl_looper-1.3.0-py3-none-any.whl", hash = "sha256:8a223d75ba44eecb03760ce3eb7211dce45f411d6aceb47855bce4413c6cae36", size = 41869, upload-time = "2026-09-04T09:08:45.293Z" },
+    { url = "https://files.pythonhosted.org/packages/a4/cf/74865e625da90d3a116cdbf2dce902b3b5091f6a7e8f4dfc565cb5fdc07d/gcl_looper-1.3.2-py3-none-any.whl", hash = "sha256:a33891194703d2da1849b60956a50bc6e4b3378f20691eff802a9308297a4c0e", size = 73375, upload-time = "2026-11-24T12:24:56.585Z" },
 ]
 
 [[package]]
 name = "gcl-sdk"
-version = "3.8.0"
+version = "3.10.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bjoern" },
@@ -785,9 +785,9 @@ dependencies = [
     { name = "restalchemy" },
     { name = "xxhash" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/de/88/04feb4d550f7e187ea0898f18cfc282a094e0177b147ebcda35a5c732c06/gcl_sdk-3.8.0.tar.gz", hash = "sha256:659c7b5a40b36f3f1a74a20feba5fd523feac4fd3be3e9fc43f934f312aae213", size = 417811, upload-time = "2026-11-17T22:26:02.357Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e5/48/bbf60e2f0f7e9a94b4f3b5164ad5f153ef5d2d1a0eff537922157bf69bf2/gcl_sdk-3.10.0.tar.gz", hash = "sha256:35e43f4fe140fc488cb3a86a11df3b65bc7b3ccc069064014b8bced97d8e29b4", size = 463354, upload-time = "2026-12-09T20:45:11.142Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ed/8a/082fe622ed936f88376dd3709957c52f796eff8563729691646bb162a691/gcl_sdk-3.8.0-py3-none-any.whl", hash = "sha256:a69f1814588ccab648dd985bcfbf8cac26295e317702626efa8b4c3bb0afbe4c", size = 375509, upload-time = "2026-11-17T22:26:00.409Z" },
+    { url = "https://files.pythonhosted.org/packages/2d/27/0274b332dfd631948a8ae01f51c9b11e944b6c375c1cdd66be169be9ecf1/gcl_sdk-3.10.0-py3-none-any.whl", hash = "sha256:e8084e5127f1ba1a2c2683ba92707e8a29d879bafeca506266c2df56be8f825e", size = 433168, upload-time = "2026-12-09T20:45:09.552Z" },
 ]
 
 [[package]]
@@ -1880,7 +1880,7 @@ wheels = [
 
 [[package]]
 name = "restalchemy"
-version = "16.1.5"
+version = "17.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "email-validator" },
@@ -1893,9 +1893,9 @@ dependencies = [
     { name = "requests" },
     { name = "webob" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3c/65/caf2ae812bd926faea3f65e0bad71c3655cb7391c3cb4401caa415864daf/restalchemy-16.1.5.tar.gz", hash = "sha256:cb61dc906ac0a996b11288e98747e918921d1d1c677ebcb7690519bf32de3a25", size = 649290, upload-time = "2026-10-28T19:47:16.942Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c1/88/49852b25884fedbc3b53ca53b7bec0fc6faaca4e189b24c0648d1ba18c25/restalchemy-17.0.0.tar.gz", hash = "sha256:a3501becb937ea5b5d1433fecf9545b4cba28dc67d6d836be4af9d2592ec0413", size = 651932, upload-time = "2026-12-08T09:03:58.448Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f5/2c/6293301c3c715aa3c09aeb1cc07a706729cda9f74ddb516bcebafa3857c1/restalchemy-16.1.5-py3-none-any.whl", hash = "sha256:1184f1c32948bbb3bfad3948ca0c96b93131442074d4c07a7c2fa1a2754466f5", size = 689383, upload-time = "2026-10-28T19:47:15.187Z" },
+    { url = "https://files.pythonhosted.org/packages/55/28/43b43772afb56c65cb088ea18222a3a5e9f49f70a2c2da48278e6c62adcf/restalchemy-17.0.0-py3-none-any.whl", hash = "sha256:fa0ca0f4b8386bc0fec96f5d4e15a8260c1a750aac90d05e9254d9c5cab7a3d1", size = 692726, upload-time = "2026-12-08T09:03:56.921Z" },
 ]
 
 [[package]]
