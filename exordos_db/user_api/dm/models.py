@@ -184,6 +184,51 @@ class PGInstance(
         return super().delete(session=session, **kwargs)
 
 
+class AttachedPGInstance(
+    models.ModelWithUUID,
+    models.ModelWithNameDesc,
+    models.ModelWithProject,
+    models.ModelWithTimestamp,
+    audit_models.AuditLogSQLStorableMixin,
+):
+    __tablename__ = "attached_pg_instances"
+    __audit_resource_type__ = "attached_pg_instances"
+
+    name = properties.property(types.String(min_length=1, max_length=255))
+    status = properties.property(
+        types.Enum([status.value for status in PGStatus]),
+        default=PGStatus.NEW.value,
+    )
+    mode = properties.property(
+        types.Enum(["observe", "sql", "managed"]), default="observe"
+    )
+    service = properties.property(types.AllowNone(types.UUID()), default=None)
+    target_status = properties.property(
+        types.AllowNone(types.Enum(["enabled", "disabled"])), default=None
+    )
+    host = properties.property(types.String(min_length=1, max_length=255))
+    port = properties.property(types.Integer(min_value=1, max_value=65535), default=5432)
+    database = properties.property(
+        types.String(min_length=1, max_length=63), default="postgres"
+    )
+    username = properties.property(types.String(min_length=1, max_length=255))
+    password_secret = properties.property(types.UUID(), required=True)
+    sslmode = properties.property(
+        types.Enum(["disable", "require", "verify-ca", "verify-full"]),
+        default="verify-full",
+    )
+    observed_version = properties.property(
+        types.AllowNone(types.String(max_length=64)), default=None
+    )
+    is_replica = properties.property(types.AllowNone(types.Boolean()), default=None)
+    error = properties.property(
+        types.AllowNone(types.String(max_length=2048)), default=None
+    )
+    last_checked_at = properties.property(
+        types.AllowNone(types.UTCDateTimeZ()), default=None
+    )
+
+
 class InstanceChildModel(
     models.ModelWithUUID,
     models.ModelWithNameDesc,
