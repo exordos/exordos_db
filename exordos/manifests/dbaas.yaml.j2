@@ -61,6 +61,14 @@ resources:
       name: "exordos_db.backup_policy.delete"
     pg_version_read:
       name: "exordos_db.pg_version.read"
+    attached_pg_instance_create:
+      name: "exordos_db.attached_pg_instance.create"
+    attached_pg_instance_read:
+      name: "exordos_db.attached_pg_instance.read"
+    attached_pg_instance_update:
+      name: "exordos_db.attached_pg_instance.update"
+    attached_pg_instance_delete:
+      name: "exordos_db.attached_pg_instance.delete"
 
   $core.iam.permissionbinding:
     pg_instance_create_binding:
@@ -131,6 +139,22 @@ resources:
       role: "726f6c65-0000-0000-0000-000000000002"
       permission: $core.iam.permissions.$pg_version_read:uuid
       project_id: $core.iam.projects.$dbaas_project:uuid
+    attached_pg_instance_create_binding:
+      role: "726f6c65-0000-0000-0000-000000000002"
+      permission: $core.iam.permissions.$attached_pg_instance_create:uuid
+      project_id: $core.iam.projects.$dbaas_project:uuid
+    attached_pg_instance_read_binding:
+      role: "726f6c65-0000-0000-0000-000000000002"
+      permission: $core.iam.permissions.$attached_pg_instance_read:uuid
+      project_id: $core.iam.projects.$dbaas_project:uuid
+    attached_pg_instance_update_binding:
+      role: "726f6c65-0000-0000-0000-000000000002"
+      permission: $core.iam.permissions.$attached_pg_instance_update:uuid
+      project_id: $core.iam.projects.$dbaas_project:uuid
+    attached_pg_instance_delete_binding:
+      role: "726f6c65-0000-0000-0000-000000000002"
+      permission: $core.iam.permissions.$attached_pg_instance_delete:uuid
+      project_id: $core.iam.projects.$dbaas_project:uuid
 
   $core.iam.users:
     dbaas_user:
@@ -173,6 +197,24 @@ resources:
             label: root
           - size: 10
             label: data
+
+  $core.em.services:
+    dbaas_postgresql:
+      project_id: "12345678-c625-4fee-81d5-f691897b8142"
+      name: "dbaas-postgresql"
+      path: "/usr/bin/pg_ctlcluster 18 main start --foreground"
+      user: "postgres"
+      group: "postgres"
+      target:
+        kind: "node"
+        node: "$core.compute.nodes.$dbaas_cp:uuid"
+      service_type:
+        kind: "simple"
+        count: 1
+      target_status: "enabled"
+      before:
+        - kind: "shell"
+          command: "/usr/bin/systemctl disable --now postgresql postgresql@18-main"
 
   # Config
   $core.config.configs:

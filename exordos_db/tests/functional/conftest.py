@@ -20,6 +20,7 @@ PostgreSQL nodes, configured by the environment:
 
 - EXORDOS_ENDPOINT, EXORDOS_USERNAME, EXORDOS_PASSWORD, EXORDOS_PROJECT_ID:
   the Core API and the project the instances are created in;
+  EXORDOS_ACCESS_TOKEN can replace the username and password;
 - DBAAS_ENDPOINT: the dbaas user API, found from the dbaas-cp node if empty;
 - PITR_S3_ENDPOINT, PITR_S3_BUCKET, PITR_S3_ACCESS_KEY, PITR_S3_SECRET_KEY:
   an existing bucket for backups (e.g. an s3aas instance);
@@ -43,6 +44,7 @@ import requests
 CORE_ENDPOINT = os.environ.get("EXORDOS_ENDPOINT", "http://10.20.0.2/api/core")
 CORE_USERNAME = os.environ.get("EXORDOS_USERNAME", "admin")
 CORE_PASSWORD = os.environ.get("EXORDOS_PASSWORD", "")
+CORE_ACCESS_TOKEN = os.environ.get("EXORDOS_ACCESS_TOKEN", "")
 PROJECT_ID = os.environ.get(
     "EXORDOS_PROJECT_ID", "12345678-c625-4fee-81d5-f691897b8142"
 )
@@ -90,7 +92,7 @@ def wait_for(check: tp.Callable[[], tp.Any], what: str, timeout: int = POLL_TIME
 
 class Api:
     def __init__(self) -> None:
-        self._token: str | None = None
+        self._token: str | None = CORE_ACCESS_TOKEN or None
         self._endpoint = DBAAS_ENDPOINT
 
     def _authenticate(self) -> str:
@@ -132,8 +134,20 @@ class Api:
             self._endpoint = f"http://{_find_ipv4(nodes[0])}:8080"
         return self._endpoint
 
+    @property
+    def project_id(self) -> str:
+        return PROJECT_ID
+
     def call(self, method: str, path: str, body=None, expect: int | None = None):
         response = self._request(self.endpoint, method, path, body)
+        if expect is not None and response.status_code != expect:
+            raise AssertionError(
+                f"{method} {path}: {response.status_code} {response.text}"
+            )
+        return response
+
+    def core_call(self, method: str, path: str, body=None, expect: int | None = None):
+        response = self._request(CORE_ENDPOINT, method, path, body)
         if expect is not None and response.status_code != expect:
             raise AssertionError(
                 f"{method} {path}: {response.status_code} {response.text}"

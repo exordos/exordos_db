@@ -33,6 +33,10 @@ class PGBackupPolicyRoute(routes.Route):
     __controller__ = controllers.PGBackupPolicyController
 
 
+class AttachedPGInstanceRoute(routes.Route):
+    __controller__ = controllers.AttachedPGInstanceController
+
+
 class PGInstanceRoute(routes.Route):
     __controller__ = controllers.PGInstanceController
 
@@ -76,3 +80,6 @@ class ApiEndpointRoute(routes.Route):
     __allow_methods__: tp.ClassVar[list] = [routes.FILTER]
 
     types = routes.route(TypeRoute)
+
+    # route to /v1/attached_pg_instances/[<uuid>]
+    attached_pg_instances = routes.route(AttachedPGInstanceRoute)
